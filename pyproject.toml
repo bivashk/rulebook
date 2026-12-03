@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rulebook-regqa"
+version = "0.3.0"
+description = "Evidence-first academic rule lookup with date and cohort applicability"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn>=0.32,<1", "psycopg[binary,pool]>=3.2,<4",
+  "pydantic-settings>=2.6,<3", "httpx>=0.28,<1", "pymupdf>=1.25,<2",
+  "langchain-core>=1,<2", "langchain-huggingface>=1,<2",
+  "sentence-transformers>=5,<6", "pgvector>=0.4,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<10", "ruff>=0.8,<1"]
+ocr = ["pytesseract>=0.3.13,<1", "pillow>=11,<13"]
+
+[project.scripts]
+rulebook = "regqa.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/regqa"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

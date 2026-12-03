@@ -1,0 +1,1830 @@
+{
+  "suite": "Rulebook synthetic applicability scenarios v1",
+  "limitations": "50 authored scenarios over 13 synthetic clauses. These check implementation behavior and include repeated questions under different contexts. They are not 50 independent real student questions, not a held-out semantic retrieval benchmark, and not evidence of real-world accuracy. Real document applicability and student validation remain outstanding.",
+  "retrieval": "lexical",
+  "embedding_model": null,
+  "indexes": {
+    "demo": {
+      "rules": {
+        "total": 13,
+        "indexed": 13
+      },
+      "passages": {
+        "total": 13,
+        "indexed": 13
+      },
+      "complete": true,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    }
+  },
+  "method": "Same lexical ranking and quotes in both modes. Baseline disables date/cohort filtering, review checks and amendment resolution. Latency measures local lookup, including pool checkout, excluding HTTP.",
+  "metrics": {
+    "scoped": {
+      "cases": 50,
+      "correct_status_and_rule": 50,
+      "accuracy": 1.0,
+      "answers": 34,
+      "citation_supported_answers": 34,
+      "temporal_violations": 0,
+      "cohort_or_program_violations": 0,
+      "correct_abstentions": 16,
+      "expected_abstentions": 16,
+      "latency_p50_ms": 1.79,
+      "latency_p95_ms": 2.84
+    },
+    "baseline": {
+      "cases": 50,
+      "correct_status_and_rule": 27,
+      "accuracy": 0.54,
+      "answers": 44,
+      "citation_supported_answers": 44,
+      "temporal_violations": 7,
+      "cohort_or_program_violations": 1,
+      "correct_abstentions": 6,
+      "expected_abstentions": 16,
+      "latency_p50_ms": 1.67,
+      "latency_p95_ms": 2.24
+    }
+  },
+  "results": {
+    "scoped": [
+      {
+        "case_id": "attendance-historical",
+        "category": "historical",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2020",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 10.8,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-older-batch",
+        "category": "cohort",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2020",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.83,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-new-batch",
+        "category": "cohort",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2023",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.84,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-other-program",
+        "category": "program",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2020",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.81,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-postgraduate",
+        "category": "program",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2020",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.89,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-transitive",
+        "category": "amendment-chain",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2025",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2025",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.59,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-before-amendment",
+        "category": "boundary",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2020",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.02,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-first-day",
+        "category": "boundary",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2023",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.36,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-before-second",
+        "category": "boundary",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2023",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.45,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-second-first-day",
+        "category": "boundary",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2025",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2025",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.08,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-before-coverage",
+        "category": "missing-history",
+        "expected_status": "insufficient_evidence",
+        "expected_rule": null,
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.6,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "attendance-batch-boundary",
+        "category": "cohort",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2020",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.89,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-later-batch",
+        "category": "cohort",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2023",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.83,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-earlier-date",
+        "category": "historical",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2020",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.32,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "grading-old",
+        "category": "grading",
+        "expected_status": "answered",
+        "expected_rule": "demo-grading-2020",
+        "status": "answered",
+        "selected_rule": "demo-grading-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.19,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "grading-new",
+        "category": "grading",
+        "expected_status": "answered",
+        "expected_rule": "demo-grading-2024",
+        "status": "answered",
+        "selected_rule": "demo-grading-2024",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.25,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "grading-before-boundary",
+        "category": "grading",
+        "expected_status": "answered",
+        "expected_rule": "demo-grading-2020",
+        "status": "answered",
+        "selected_rule": "demo-grading-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.08,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "grading-boundary",
+        "category": "grading",
+        "expected_status": "answered",
+        "expected_rule": "demo-grading-2024",
+        "status": "answered",
+        "selected_rule": "demo-grading-2024",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.0,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "grading-acronym",
+        "category": "grading",
+        "expected_status": "answered",
+        "expected_rule": "demo-grading-2024",
+        "status": "answered",
+        "selected_rule": "demo-grading-2024",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.67,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "grading-other-program",
+        "category": "grading",
+        "expected_status": "answered",
+        "expected_rule": "demo-grading-2024",
+        "status": "answered",
+        "selected_rule": "demo-grading-2024",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.63,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "resit-old",
+        "category": "examinations",
+        "expected_status": "answered",
+        "expected_rule": "demo-resit-2020",
+        "status": "answered",
+        "selected_rule": "demo-resit-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.63,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "resit-new",
+        "category": "examinations",
+        "expected_status": "answered",
+        "expected_rule": "demo-resit-2023",
+        "status": "answered",
+        "selected_rule": "demo-resit-2023",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.64,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "resit-before-boundary",
+        "category": "examinations",
+        "expected_status": "answered",
+        "expected_rule": "demo-resit-2020",
+        "status": "answered",
+        "selected_rule": "demo-resit-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.68,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "resit-boundary",
+        "category": "examinations",
+        "expected_status": "answered",
+        "expected_rule": "demo-resit-2023",
+        "status": "answered",
+        "selected_rule": "demo-resit-2023",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.7,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "resit-summer",
+        "category": "examinations",
+        "expected_status": "answered",
+        "expected_rule": "demo-resit-2023",
+        "status": "answered",
+        "selected_rule": "demo-resit-2023",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.58,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "resit-short-question",
+        "category": "examinations",
+        "expected_status": "answered",
+        "expected_rule": "demo-resit-2020",
+        "status": "answered",
+        "selected_rule": "demo-resit-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.78,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "registration-before-amendments",
+        "category": "unaffected-clause",
+        "expected_status": "answered",
+        "expected_rule": "demo-registration-2020",
+        "status": "answered",
+        "selected_rule": "demo-registration-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.68,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "registration-after-attendance-amendment",
+        "category": "unaffected-clause",
+        "expected_status": "answered",
+        "expected_rule": "demo-registration-2020",
+        "status": "answered",
+        "selected_rule": "demo-registration-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.79,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "registration-after-second-amendment",
+        "category": "unaffected-clause",
+        "expected_status": "answered",
+        "expected_rule": "demo-registration-2020",
+        "status": "answered",
+        "selected_rule": "demo-registration-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.71,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "registration-paraphrase",
+        "category": "unaffected-clause",
+        "expected_status": "answered",
+        "expected_rule": "demo-registration-2020",
+        "status": "answered",
+        "selected_rule": "demo-registration-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.86,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "medical-certificate",
+        "category": "medical",
+        "expected_status": "answered",
+        "expected_rule": "demo-medical-2020",
+        "status": "answered",
+        "selected_rule": "demo-medical-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.81,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "medical-deadline",
+        "category": "medical",
+        "expected_status": "answered",
+        "expected_rule": "demo-medical-2020",
+        "status": "answered",
+        "selected_rule": "demo-medical-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.63,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "medical-historical",
+        "category": "medical",
+        "expected_status": "answered",
+        "expected_rule": "demo-medical-2020",
+        "status": "answered",
+        "selected_rule": "demo-medical-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.68,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "observed-after",
+        "category": "uncertain-date",
+        "expected_status": "needs_review",
+        "expected_rule": null,
+        "status": "needs_review",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.54,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "observed-before",
+        "category": "uncertain-date",
+        "expected_status": "needs_review",
+        "expected_rule": null,
+        "status": "needs_review",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.73,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "observed-boundary",
+        "category": "uncertain-date",
+        "expected_status": "needs_review",
+        "expected_rule": null,
+        "status": "needs_review",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.69,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "observed-paraphrase",
+        "category": "uncertain-date",
+        "expected_status": "needs_review",
+        "expected_rule": null,
+        "status": "needs_review",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.65,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "fee-conflict",
+        "category": "conflict",
+        "expected_status": "conflict",
+        "expected_rule": null,
+        "status": "conflict",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.61,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "fee-conflict-boundary",
+        "category": "conflict",
+        "expected_status": "conflict",
+        "expected_rule": null,
+        "status": "conflict",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.71,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "fee-before-conflict",
+        "category": "conflict",
+        "expected_status": "answered",
+        "expected_rule": "demo-fee-general",
+        "status": "answered",
+        "selected_rule": "demo-fee-general",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.67,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "fee-other-program",
+        "category": "conflict",
+        "expected_status": "answered",
+        "expected_rule": "demo-fee-general",
+        "status": "answered",
+        "selected_rule": "demo-fee-general",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.69,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "unreviewed-library",
+        "category": "unreviewed",
+        "expected_status": "needs_review",
+        "expected_rule": null,
+        "status": "needs_review",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.61,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "unreviewed-library-boundary",
+        "category": "unreviewed",
+        "expected_status": "needs_review",
+        "expected_rule": null,
+        "status": "needs_review",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.68,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "unreviewed-library-paraphrase",
+        "category": "unreviewed",
+        "expected_status": "needs_review",
+        "expected_rule": null,
+        "status": "needs_review",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.69,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "missing-laundry",
+        "category": "outside-coverage",
+        "expected_status": "insufficient_evidence",
+        "expected_rule": null,
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.88,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "missing-scholarship",
+        "category": "outside-coverage",
+        "expected_status": "insufficient_evidence",
+        "expected_rule": null,
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.83,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "missing-mess",
+        "category": "outside-coverage",
+        "expected_status": "insufficient_evidence",
+        "expected_rule": null,
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.92,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "missing-bus",
+        "category": "outside-coverage",
+        "expected_status": "insufficient_evidence",
+        "expected_rule": null,
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.58,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "missing-health",
+        "category": "outside-coverage",
+        "expected_status": "insufficient_evidence",
+        "expected_rule": null,
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.8,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "missing-network",
+        "category": "outside-coverage",
+        "expected_status": "insufficient_evidence",
+        "expected_rule": null,
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.64,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      }
+    ],
+    "baseline": [
+      {
+        "case_id": "attendance-historical",
+        "category": "historical",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2020",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.18,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-older-batch",
+        "category": "cohort",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2020",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.95,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-new-batch",
+        "category": "cohort",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.29,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-other-program",
+        "category": "program",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2020",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 2.24,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-postgraduate",
+        "category": "program",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2020",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.98,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-transitive",
+        "category": "amendment-chain",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2025",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.8,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-before-amendment",
+        "category": "boundary",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2020",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.69,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-first-day",
+        "category": "boundary",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.98,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-before-second",
+        "category": "boundary",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.65,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-second-first-day",
+        "category": "boundary",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2025",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.76,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-before-coverage",
+        "category": "missing-history",
+        "expected_status": "insufficient_evidence",
+        "expected_rule": null,
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": true,
+        "scope_violation": false,
+        "duration_ms": 1.56,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-batch-boundary",
+        "category": "cohort",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2020",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.79,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-later-batch",
+        "category": "cohort",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.94,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "attendance-earlier-date",
+        "category": "historical",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2020",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.94,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "grading-old",
+        "category": "grading",
+        "expected_status": "answered",
+        "expected_rule": "demo-grading-2020",
+        "status": "answered",
+        "selected_rule": "demo-grading-2024",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": true,
+        "scope_violation": false,
+        "duration_ms": 1.78,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "grading-new",
+        "category": "grading",
+        "expected_status": "answered",
+        "expected_rule": "demo-grading-2024",
+        "status": "answered",
+        "selected_rule": "demo-grading-2024",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.83,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "grading-before-boundary",
+        "category": "grading",
+        "expected_status": "answered",
+        "expected_rule": "demo-grading-2020",
+        "status": "answered",
+        "selected_rule": "demo-grading-2024",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": true,
+        "scope_violation": false,
+        "duration_ms": 1.68,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "grading-boundary",
+        "category": "grading",
+        "expected_status": "answered",
+        "expected_rule": "demo-grading-2024",
+        "status": "answered",
+        "selected_rule": "demo-grading-2024",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.48,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "grading-acronym",
+        "category": "grading",
+        "expected_status": "answered",
+        "expected_rule": "demo-grading-2024",
+        "status": "answered",
+        "selected_rule": "demo-grading-2024",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.55,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "grading-other-program",
+        "category": "grading",
+        "expected_status": "answered",
+        "expected_rule": "demo-grading-2024",
+        "status": "answered",
+        "selected_rule": "demo-grading-2024",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.61,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "resit-old",
+        "category": "examinations",
+        "expected_status": "answered",
+        "expected_rule": "demo-resit-2020",
+        "status": "answered",
+        "selected_rule": "demo-resit-2023",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": true,
+        "scope_violation": false,
+        "duration_ms": 1.74,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "resit-new",
+        "category": "examinations",
+        "expected_status": "answered",
+        "expected_rule": "demo-resit-2023",
+        "status": "answered",
+        "selected_rule": "demo-resit-2023",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.71,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "resit-before-boundary",
+        "category": "examinations",
+        "expected_status": "answered",
+        "expected_rule": "demo-resit-2020",
+        "status": "answered",
+        "selected_rule": "demo-resit-2023",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": true,
+        "scope_violation": false,
+        "duration_ms": 1.53,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "resit-boundary",
+        "category": "examinations",
+        "expected_status": "answered",
+        "expected_rule": "demo-resit-2023",
+        "status": "answered",
+        "selected_rule": "demo-resit-2023",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.54,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "resit-summer",
+        "category": "examinations",
+        "expected_status": "answered",
+        "expected_rule": "demo-resit-2023",
+        "status": "answered",
+        "selected_rule": "demo-resit-2023",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.49,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "resit-short-question",
+        "category": "examinations",
+        "expected_status": "answered",
+        "expected_rule": "demo-resit-2020",
+        "status": "answered",
+        "selected_rule": "demo-resit-2023",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": true,
+        "scope_violation": false,
+        "duration_ms": 1.74,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "registration-before-amendments",
+        "category": "unaffected-clause",
+        "expected_status": "answered",
+        "expected_rule": "demo-registration-2020",
+        "status": "answered",
+        "selected_rule": "demo-registration-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.48,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "registration-after-attendance-amendment",
+        "category": "unaffected-clause",
+        "expected_status": "answered",
+        "expected_rule": "demo-registration-2020",
+        "status": "answered",
+        "selected_rule": "demo-registration-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.74,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "registration-after-second-amendment",
+        "category": "unaffected-clause",
+        "expected_status": "answered",
+        "expected_rule": "demo-registration-2020",
+        "status": "answered",
+        "selected_rule": "demo-registration-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.54,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "registration-paraphrase",
+        "category": "unaffected-clause",
+        "expected_status": "answered",
+        "expected_rule": "demo-registration-2020",
+        "status": "answered",
+        "selected_rule": "demo-registration-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.65,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "medical-certificate",
+        "category": "medical",
+        "expected_status": "answered",
+        "expected_rule": "demo-medical-2020",
+        "status": "answered",
+        "selected_rule": "demo-medical-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.63,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "medical-deadline",
+        "category": "medical",
+        "expected_status": "answered",
+        "expected_rule": "demo-medical-2020",
+        "status": "answered",
+        "selected_rule": "demo-medical-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.7,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "medical-historical",
+        "category": "medical",
+        "expected_status": "answered",
+        "expected_rule": "demo-medical-2020",
+        "status": "answered",
+        "selected_rule": "demo-medical-2020",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.4,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "observed-after",
+        "category": "uncertain-date",
+        "expected_status": "needs_review",
+        "expected_rule": null,
+        "status": "answered",
+        "selected_rule": "demo-internship-observed",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.44,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "observed-before",
+        "category": "uncertain-date",
+        "expected_status": "needs_review",
+        "expected_rule": null,
+        "status": "answered",
+        "selected_rule": "demo-internship-observed",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.27,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "observed-boundary",
+        "category": "uncertain-date",
+        "expected_status": "needs_review",
+        "expected_rule": null,
+        "status": "answered",
+        "selected_rule": "demo-internship-observed",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.62,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "observed-paraphrase",
+        "category": "uncertain-date",
+        "expected_status": "needs_review",
+        "expected_rule": null,
+        "status": "answered",
+        "selected_rule": "demo-internship-observed",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.45,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "fee-conflict",
+        "category": "conflict",
+        "expected_status": "conflict",
+        "expected_rule": null,
+        "status": "answered",
+        "selected_rule": "demo-fee-btech",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.58,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "fee-conflict-boundary",
+        "category": "conflict",
+        "expected_status": "conflict",
+        "expected_rule": null,
+        "status": "answered",
+        "selected_rule": "demo-fee-btech",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.41,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "fee-before-conflict",
+        "category": "conflict",
+        "expected_status": "answered",
+        "expected_rule": "demo-fee-general",
+        "status": "answered",
+        "selected_rule": "demo-fee-btech",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": true,
+        "scope_violation": false,
+        "duration_ms": 1.59,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "fee-other-program",
+        "category": "conflict",
+        "expected_status": "answered",
+        "expected_rule": "demo-fee-general",
+        "status": "answered",
+        "selected_rule": "demo-fee-btech",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": true,
+        "duration_ms": 1.55,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "unreviewed-library",
+        "category": "unreviewed",
+        "expected_status": "needs_review",
+        "expected_rule": null,
+        "status": "answered",
+        "selected_rule": "demo-library-unreviewed",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.56,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "unreviewed-library-boundary",
+        "category": "unreviewed",
+        "expected_status": "needs_review",
+        "expected_rule": null,
+        "status": "answered",
+        "selected_rule": "demo-library-unreviewed",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.34,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "unreviewed-library-paraphrase",
+        "category": "unreviewed",
+        "expected_status": "needs_review",
+        "expected_rule": null,
+        "status": "answered",
+        "selected_rule": "demo-library-unreviewed",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.45,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "lexical"
+        ]
+      },
+      {
+        "case_id": "missing-laundry",
+        "category": "outside-coverage",
+        "expected_status": "insufficient_evidence",
+        "expected_rule": null,
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.85,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "missing-scholarship",
+        "category": "outside-coverage",
+        "expected_status": "insufficient_evidence",
+        "expected_rule": null,
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.81,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "missing-mess",
+        "category": "outside-coverage",
+        "expected_status": "insufficient_evidence",
+        "expected_rule": null,
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.77,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "missing-bus",
+        "category": "outside-coverage",
+        "expected_status": "insufficient_evidence",
+        "expected_rule": null,
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.9,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "missing-health",
+        "category": "outside-coverage",
+        "expected_status": "insufficient_evidence",
+        "expected_rule": null,
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.76,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "missing-network",
+        "category": "outside-coverage",
+        "expected_status": "insufficient_evidence",
+        "expected_rule": null,
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": true,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 1.52,
+        "retrieval_used": "lexical",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      }
+    ]
+  }
+}

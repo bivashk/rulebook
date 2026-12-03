@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18342f">
+  <title>Rulebook · Find the rule that applies</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">R<span>Rulebook</span></a>
+    <span class="quiet">Academic rules, with evidence.</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">A clearer path through the paperwork</p>
+      <h1>Find the rule<br>that applies to you.</h1>
+      <p class="lead">Search academic regulations by program, admission batch and date.
+        Read the supporting passage and check its original source.</p></section>
+    <div class="workspace">
+      <section class="search-panel" aria-labelledby="search-heading">
+        <h2 id="search-heading">Your question</h2>
+        <form id="search-form">
+          <label for="corpus">Document collection</label>
+          <select id="corpus" required disabled><option>Loading collections…</option></select>
+          <p id="collection-note" class="note"></p>
+          <div class="fields">
+            <div><label for="program">Program</label><select id="program" required>
+              <option value="BTECH">B.Tech.</option><option value="DUAL">Dual degree</option>
+              <option value="BARCH">B.Arch.</option><option value="IMSC">Integrated M.Sc.</option>
+              <option value="MTECH">M.Tech.</option><option value="PHD">Ph.D.</option>
+            </select></div>
+            <div><label for="batch">Admission year</label>
+              <input id="batch" type="number" min="1900" max="2200" value="2022" required></div>
+          </div>
+          <label for="as-of">Rules as of</label><input id="as-of" type="date" required>
+          <label for="retrieval">Search method</label>
+          <select id="retrieval">
+            <option value="hybrid">Hybrid: meaning + keywords</option>
+            <option value="semantic">Semantic: meaning</option>
+            <option value="lexical">Keywords</option>
+          </select>
+          <label for="mode">Find</label>
+          <select id="mode">
+            <option value="lookup">A supporting rule</option>
+            <option value="agent">Ask the agent a follow-up</option>
+            <option value="changes">Changes for my batch</option>
+            <option value="jobs">Placements for my skills</option>
+          </select>
+          <div id="feed-fields" hidden><label for="topics">Preferred topics (comma-separated)</label>
+            <input id="topics" maxlength="250" placeholder="attendance, grading">
+            <label for="since">Changes effective since</label><input type="date" id="since"></div>
+          <div id="job-fields" hidden><label for="catalog">Placement catalog</label><select id="catalog"></select>
+            <label for="skills">Skills (comma-separated)</label><input id="skills" maxlength="500" placeholder="Python, SQL"></div>
+          <div id="question-field"><label for="question">What would you like to know?</label>
+          <textarea id="question" rows="4" minlength="3" maxlength="500" required
+            placeholder="What is the attendance requirement?"></textarea></div>
+          <button class="primary" id="submit" type="submit" disabled>Find supporting rule <span>↗</span></button>
+          <p class="note" id="mode-note"></p>
+        </form>
+        <div id="examples" hidden><p class="eyebrow">Try the demonstration</p>
+          <button type="button" data-example="current">Attendance after an amendment</button>
+          <button type="button" data-example="historical">The same question in 2021</button>
+          <button type="button" data-example="older">An older admission batch</button>
+          <button type="button" data-example="missing">A question outside the collection</button>
+        </div>
+      </section>
+      <section class="results-panel" aria-label="Search results" aria-live="polite" aria-busy="false">
+        <div id="collection-banner" class="banner" hidden></div>
+        <div id="empty-state" class="empty-state"><span class="document-icon" aria-hidden="true">§</span>
+          <h2>A rule is only useful<br>when you can verify it.</h2>
+          <p>Your result will include the source passage, page number,
+            effective dates and any reviewed amendment.</p>
+          <div class="principles"><span>01 &nbsp; Your context</span><span>02 &nbsp; Applicable rule</span>
+            <span>03 &nbsp; Original evidence</span></div>
+        </div>
+        <div id="result" hidden></div>
+      </section>
+    </div>
+    <footer>Rulebook is an independent document lookup tool. Coverage and review status are shown for each collection.</footer>
+  </main>
+</body>
+</html>

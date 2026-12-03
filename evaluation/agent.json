@@ -1,0 +1,142 @@
+{
+  "name": "Authored multi-turn academic scenarios",
+  "conversations": [
+    {
+      "id": "batch-followup",
+      "profile": {
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2024-10-01",
+        "retrieval": "lexical"
+      },
+      "turns": [
+        {
+          "message": "What is the attendance requirement?",
+          "expect": {
+            "tool": "lookup",
+            "status": "answered",
+            "rules": [
+              "demo-attendance-2023"
+            ],
+            "sources": [
+              [
+                "demo-circular-2023",
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "message": "And for the 2020 batch?",
+          "expect": {
+            "tool": "lookup",
+            "admission_year": 2020,
+            "as_of": "2024-10-01",
+            "status": "answered",
+            "rules": [
+              "demo-attendance-2020"
+            ],
+            "sources": [
+              [
+                "demo-regulations-2020",
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "message": "Show me its amendment history.",
+          "expect": {
+            "tool": "history",
+            "status": "answered",
+            "rules": [
+              "demo-attendance-2020"
+            ],
+            "history": [
+              "demo-attendance-2020",
+              "demo-attendance-2023",
+              "demo-attendance-2025"
+            ]
+          }
+        },
+        {
+          "message": "What is the late fee?",
+          "expect": {
+            "tool": "lookup",
+            "status": "conflict",
+            "rules": []
+          }
+        },
+        {
+          "message": "What is the hostel laundry refund?",
+          "expect": {
+            "tool": "lookup",
+            "status": "insufficient_evidence",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "changes",
+      "profile": {
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2024-10-01",
+        "topics": [
+          "attendance"
+        ]
+      },
+      "turns": [
+        {
+          "message": "Which rules changed for my batch?",
+          "expect": {
+            "tool": "changes",
+            "admission_year": 2022,
+            "feed": [
+              "demo-attendance-2023",
+              "demo-grading-2024",
+              "demo-resit-2023"
+            ]
+          }
+        },
+        {
+          "message": "What about the internship allowance?",
+          "expect": {
+            "tool": "lookup",
+            "status": "needs_review",
+            "rules": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "placement-fit",
+      "profile": {
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2026-11-22",
+        "skills": [
+          "python",
+          "sql"
+        ],
+        "catalog": "demo"
+      },
+      "turns": [
+        {
+          "message": "Which internships match my interest in semantic search and ranking?",
+          "expect": {
+            "tool": "placements",
+            "jobs": [
+              "search",
+              "frontend"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

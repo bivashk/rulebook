@@ -1,0 +1,302 @@
+{
+  "corpus": {
+    "id": "demo",
+    "title": "Academic rules demonstration",
+    "is_demo": true,
+    "coverage_note": "Synthetic policies used to demonstrate date filtering, batch-specific amendments, conflicts and missing evidence. These are not real institute rules."
+  },
+  "sources": [
+    {
+      "id": "demo-regulations-2020",
+      "title": "Demonstration regulations (2020)",
+      "url": "https://example.org/rulebook/demo-regulations-2020.pdf",
+      "issued_on": "2020-06-15",
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "SYNTHETIC DEMONSTRATION - NOT AN INSTITUTE POLICY\n\nAttendance requirement\n\nAttendance requirement: Students must attend at least 75% of scheduled classes to appear in the end-semester examination. This clause applies to all programs and admission batches from 1 July 2020."
+        },
+        {
+          "page_number": 2,
+          "text": "SYNTHETIC DEMONSTRATION - NOT AN INSTITUTE POLICY\n\nPassing grade\n\nThe passing grade point average for graduation is 5.0. This graduation requirement applies from 1 July 2020 until 1 July 2024, exclusive."
+        },
+        {
+          "page_number": 3,
+          "text": "SYNTHETIC DEMONSTRATION - NOT AN INSTITUTE POLICY\n\nSupplementary examination registration\n\nStudents may register for at most two supplementary examination courses per summer from 1 July 2020 until 1 July 2023, exclusive."
+        },
+        {
+          "page_number": 4,
+          "text": "SYNTHETIC DEMONSTRATION - NOT AN INSTITUTE POLICY\n\nLate semester registration\n\nLate semester registration is permitted for seven calendar days after the scheduled registration date, with approval from the academic office. This clause is effective from 1 July 2020."
+        },
+        {
+          "page_number": 5,
+          "text": "SYNTHETIC DEMONSTRATION - NOT AN INSTITUTE POLICY\n\nMedical leave application\n\nA medical leave application must be submitted to the academic office within seven calendar days after resuming classes. Approval is required; a medical certificate alone does not automatically grant an attendance concession. This clause is effective from 1 July 2020."
+        },
+        {
+          "page_number": 6,
+          "text": "SYNTHETIC DEMONSTRATION - NOT AN INSTITUTE POLICY\n\nGeneral late fee\n\nThe late fee for semester registration is 100 units per day for all programs from 1 July 2020. No amendment relationship has been reviewed for the program-specific fee notice."
+        }
+      ]
+    },
+    {
+      "id": "demo-circular-2023",
+      "title": "Demonstration circular (2023)",
+      "url": "https://example.org/rulebook/demo-circular-2023.pdf",
+      "issued_on": "2023-06-15",
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "SYNTHETIC DEMONSTRATION - NOT AN INSTITUTE POLICY\n\nAmended attendance requirement\n\nFor B.Tech. students admitted in 2022 or later, at least 80% attendance in scheduled classes is required for examination eligibility from 1 July 2023. This replaces only the attendance threshold in the 2020 regulations for these students; all other clauses continue."
+        },
+        {
+          "page_number": 2,
+          "text": "SYNTHETIC DEMONSTRATION - NOT AN INSTITUTE POLICY\n\nRevised supplementary examination registration\n\nStudents may register for at most three supplementary examination courses per summer from 1 July 2023. This replaces the earlier two-course supplementary limit."
+        },
+        {
+          "page_number": 3,
+          "text": "SYNTHETIC DEMONSTRATION - NOT AN INSTITUTE POLICY\n\nProgram-specific late fee\n\nThe late fee for B.Tech. semester registration is 150 units per day from 1 July 2023. This notice does not state whether the general fee clause is replaced."
+        },
+        {
+          "page_number": 4,
+          "text": "SYNTHETIC DEMONSTRATION - NOT AN INSTITUTE POLICY\n\nLibrary borrowing notice\n\nThe library borrowing limit is six books for each student. The notice states 1 July 2023 as its effective date, but its applicability metadata has not been reviewed."
+        }
+      ]
+    },
+    {
+      "id": "demo-circular-2024",
+      "title": "Demonstration circular (2024)",
+      "url": "https://example.org/rulebook/demo-circular-2024.pdf",
+      "issued_on": "2024-06-15",
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "SYNTHETIC DEMONSTRATION - NOT AN INSTITUTE POLICY\n\nRevised passing grade\n\nThe passing grade point average for graduation is 5.5 for all programs and admission batches from 1 July 2024. This replaces the earlier graduation grade point threshold."
+        },
+        {
+          "page_number": 2,
+          "text": "SYNTHETIC DEMONSTRATION - NOT AN INSTITUTE POLICY\n\nInternship allowance notice\n\nThe internship allowance is 200 units per week. This notice was first observed on 1 September 2024, but the date on which the allowance took effect is not stated."
+        }
+      ]
+    },
+    {
+      "id": "demo-circular-2025",
+      "title": "Demonstration circular (2025)",
+      "url": "https://example.org/rulebook/demo-circular-2025.pdf",
+      "issued_on": "2025-06-15",
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "SYNTHETIC DEMONSTRATION - NOT AN INSTITUTE POLICY\n\nSecond attendance amendment\n\nFor B.Tech. students admitted in 2022 or later, the attendance requirement for examination eligibility is 85% from 1 July 2025. This amends the 2023 attendance circular for the same students. Other rules remain unchanged."
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "demo-attendance-2020",
+      "rule_key": "attendance.threshold",
+      "title": "Attendance requirement",
+      "quote": "Attendance requirement: Students must attend at least 75% of scheduled classes to appear in the end-semester examination. This clause applies to all programs and admission batches from 1 July 2020.",
+      "source_id": "demo-regulations-2020",
+      "page_number": 1,
+      "keywords": "attendance absence eligibility examination",
+      "program": "ALL",
+      "precision": "exact",
+      "effective_from": "2020-07-01",
+      "reviewed_by": "Fixture author (synthetic)",
+      "reviewed_on": "2026-10-15",
+      "effective_evidence": "Synthetic fixture: the stated effective date and scope are test inputs."
+    },
+    {
+      "id": "demo-attendance-2023",
+      "rule_key": "attendance.threshold",
+      "title": "Amended attendance requirement",
+      "quote": "For B.Tech. students admitted in 2022 or later, at least 80% attendance in scheduled classes is required for examination eligibility from 1 July 2023. This replaces only the attendance threshold in the 2020 regulations for these students; all other clauses continue.",
+      "source_id": "demo-circular-2023",
+      "page_number": 1,
+      "keywords": "attendance absence eligibility examination",
+      "program": "BTECH",
+      "precision": "exact",
+      "effective_from": "2023-07-01",
+      "reviewed_by": "Fixture author (synthetic)",
+      "reviewed_on": "2026-10-15",
+      "effective_evidence": "Synthetic fixture: the stated effective date and scope are test inputs.",
+      "cohort_from": 2022,
+      "effective_to": "2025-07-01",
+      "supersedes": [
+        "demo-attendance-2020"
+      ]
+    },
+    {
+      "id": "demo-attendance-2025",
+      "rule_key": "attendance.threshold",
+      "title": "Second attendance amendment",
+      "quote": "For B.Tech. students admitted in 2022 or later, the attendance requirement for examination eligibility is 85% from 1 July 2025. This amends the 2023 attendance circular for the same students. Other rules remain unchanged.",
+      "source_id": "demo-circular-2025",
+      "page_number": 1,
+      "keywords": "attendance absence eligibility examination",
+      "program": "BTECH",
+      "precision": "exact",
+      "effective_from": "2025-07-01",
+      "reviewed_by": "Fixture author (synthetic)",
+      "reviewed_on": "2026-10-15",
+      "effective_evidence": "Synthetic fixture: the stated effective date and scope are test inputs.",
+      "cohort_from": 2022,
+      "supersedes": [
+        "demo-attendance-2023"
+      ]
+    },
+    {
+      "id": "demo-grading-2020",
+      "rule_key": "grading.pass",
+      "title": "Passing grade",
+      "quote": "The passing grade point average for graduation is 5.0. This graduation requirement applies from 1 July 2020 until 1 July 2024, exclusive.",
+      "source_id": "demo-regulations-2020",
+      "page_number": 2,
+      "keywords": "graduation passing cgpa grade point average",
+      "program": "ALL",
+      "precision": "exact",
+      "effective_from": "2020-07-01",
+      "reviewed_by": "Fixture author (synthetic)",
+      "reviewed_on": "2026-10-15",
+      "effective_evidence": "Synthetic fixture: the stated effective date and scope are test inputs.",
+      "effective_to": "2024-07-01"
+    },
+    {
+      "id": "demo-grading-2024",
+      "rule_key": "grading.pass",
+      "title": "Revised passing grade",
+      "quote": "The passing grade point average for graduation is 5.5 for all programs and admission batches from 1 July 2024. This replaces the earlier graduation grade point threshold.",
+      "source_id": "demo-circular-2024",
+      "page_number": 1,
+      "keywords": "graduation passing cgpa grade point average",
+      "program": "ALL",
+      "precision": "exact",
+      "effective_from": "2024-07-01",
+      "reviewed_by": "Fixture author (synthetic)",
+      "reviewed_on": "2026-10-15",
+      "effective_evidence": "Synthetic fixture: the stated effective date and scope are test inputs."
+    },
+    {
+      "id": "demo-resit-2020",
+      "rule_key": "examination.resit",
+      "title": "Supplementary examination registration",
+      "quote": "Students may register for at most two supplementary examination courses per summer from 1 July 2020 until 1 July 2023, exclusive.",
+      "source_id": "demo-regulations-2020",
+      "page_number": 3,
+      "keywords": "supplementary examination resit courses summer",
+      "program": "ALL",
+      "precision": "exact",
+      "effective_from": "2020-07-01",
+      "reviewed_by": "Fixture author (synthetic)",
+      "reviewed_on": "2026-10-15",
+      "effective_evidence": "Synthetic fixture: the stated effective date and scope are test inputs.",
+      "effective_to": "2023-07-01"
+    },
+    {
+      "id": "demo-resit-2023",
+      "rule_key": "examination.resit",
+      "title": "Revised supplementary examination registration",
+      "quote": "Students may register for at most three supplementary examination courses per summer from 1 July 2023. This replaces the earlier two-course supplementary limit.",
+      "source_id": "demo-circular-2023",
+      "page_number": 2,
+      "keywords": "supplementary examination resit courses summer",
+      "program": "ALL",
+      "precision": "exact",
+      "effective_from": "2023-07-01",
+      "reviewed_by": "Fixture author (synthetic)",
+      "reviewed_on": "2026-10-15",
+      "effective_evidence": "Synthetic fixture: the stated effective date and scope are test inputs."
+    },
+    {
+      "id": "demo-registration-2020",
+      "rule_key": "registration.late",
+      "title": "Late semester registration",
+      "quote": "Late semester registration is permitted for seven calendar days after the scheduled registration date, with approval from the academic office. This clause is effective from 1 July 2020.",
+      "source_id": "demo-regulations-2020",
+      "page_number": 4,
+      "keywords": "late semester registration deadline days",
+      "program": "ALL",
+      "precision": "exact",
+      "effective_from": "2020-07-01",
+      "reviewed_by": "Fixture author (synthetic)",
+      "reviewed_on": "2026-10-15",
+      "effective_evidence": "Synthetic fixture: the stated effective date and scope are test inputs."
+    },
+    {
+      "id": "demo-medical-2020",
+      "rule_key": "attendance.medical",
+      "title": "Medical leave application",
+      "quote": "A medical leave application must be submitted to the academic office within seven calendar days after resuming classes. Approval is required; a medical certificate alone does not automatically grant an attendance concession. This clause is effective from 1 July 2020.",
+      "source_id": "demo-regulations-2020",
+      "page_number": 5,
+      "keywords": "medical leave certificate concession attendance",
+      "program": "ALL",
+      "precision": "exact",
+      "effective_from": "2020-07-01",
+      "reviewed_by": "Fixture author (synthetic)",
+      "reviewed_on": "2026-10-15",
+      "effective_evidence": "Synthetic fixture: the stated effective date and scope are test inputs."
+    },
+    {
+      "id": "demo-fee-general",
+      "rule_key": "fees.late",
+      "title": "General late fee",
+      "quote": "The late fee for semester registration is 100 units per day for all programs from 1 July 2020. No amendment relationship has been reviewed for the program-specific fee notice.",
+      "source_id": "demo-regulations-2020",
+      "page_number": 6,
+      "keywords": "late fee semester registration payment penalty",
+      "program": "ALL",
+      "precision": "exact",
+      "effective_from": "2020-07-01",
+      "reviewed_by": "Fixture author (synthetic)",
+      "reviewed_on": "2026-10-15",
+      "effective_evidence": "Synthetic fixture: the stated effective date and scope are test inputs."
+    },
+    {
+      "id": "demo-fee-btech",
+      "rule_key": "fees.late",
+      "title": "Program-specific late fee",
+      "quote": "The late fee for B.Tech. semester registration is 150 units per day from 1 July 2023. This notice does not state whether the general fee clause is replaced.",
+      "source_id": "demo-circular-2023",
+      "page_number": 3,
+      "keywords": "late fee semester registration payment penalty",
+      "program": "BTECH",
+      "precision": "exact",
+      "effective_from": "2023-07-01",
+      "reviewed_by": "Fixture author (synthetic)",
+      "reviewed_on": "2026-10-15",
+      "effective_evidence": "Synthetic fixture: the stated effective date and scope are test inputs."
+    },
+    {
+      "id": "demo-internship-observed",
+      "rule_key": "internship.allowance",
+      "title": "Internship allowance notice",
+      "quote": "The internship allowance is 200 units per week. This notice was first observed on 1 September 2024, but the date on which the allowance took effect is not stated.",
+      "source_id": "demo-circular-2024",
+      "page_number": 2,
+      "keywords": "internship allowance stipend weekly",
+      "program": "ALL",
+      "precision": "observed",
+      "effective_from": "2024-09-01",
+      "reviewed_by": "Fixture author (synthetic)",
+      "reviewed_on": "2026-10-15",
+      "effective_evidence": "First seen on 2024-09-01. Observation does not establish when the rule took effect."
+    },
+    {
+      "id": "demo-library-unreviewed",
+      "rule_key": "library.loan",
+      "title": "Library borrowing notice",
+      "quote": "The library borrowing limit is six books for each student. The notice states 1 July 2023 as its effective date, but its applicability metadata has not been reviewed.",
+      "source_id": "demo-circular-2023",
+      "page_number": 4,
+      "keywords": "library borrowing books loan",
+      "program": "ALL",
+      "precision": "exact",
+      "effective_from": "2023-07-01",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "effective_evidence": "Synthetic fixture: the stated effective date and scope are test inputs."
+    }
+  ]
+}

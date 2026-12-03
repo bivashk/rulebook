@@ -1,0 +1,29 @@
+{
+  "corpus": {
+    "id": "nit-rourkela-ug-snapshot",
+    "title": "NIT Rourkela undergraduate regulations snapshot",
+    "is_demo": false,
+    "coverage_note": "One official summarized undergraduate regulation PDF, downloaded 15 October 2026. Later circulars have not been audited. Academic-session revision labels do not establish exact effective dates. Use this collection to inspect evidence; current applicability is unverified."
+  },
+  "sources": [
+    {
+      "id": "nitr-ug-summary-2017-revision",
+      "title": "NIT Rourkela UG regulations: summarized version, revision 2017-18",
+      "url": "https://www.nitrkl.ac.in/docs/AcademicRegulation/01012020104504174.pdf",
+      "sha256": "19175f59a115ab32f64f110e10f7ac32839a97d0c95f76416e53e1b40c27bda6"
+    }
+  ],
+  "rules": [
+    {
+      "id": "nitr-ug-attendance-candidate",
+      "rule_key": "attendance.threshold",
+      "title": "Attendance and relaxation: source passage awaiting applicability review",
+      "source_id": "nitr-ug-summary-2017-revision",
+      "page_number": 13,
+      "quote": "However, to provide for exigencies, absence to the extent of 15% (approx.) of scheduled number of classes in every course will be condoned as a matter of routine.",
+      "keywords": "attendance absence condonation examination eligibility",
+      "precision": "unknown",
+      "effective_evidence": "Cover page states revised version (2) from academic session 2017-18 and summarized version only for information. No exact calendar effective date or complete amendment audit has been established."
+    }
+  ]
+}

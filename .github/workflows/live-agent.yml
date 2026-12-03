@@ -1,0 +1,49 @@
+name: Evaluate the live student agent
+on: workflow_dispatch
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      db:
+        image: pgvector/pgvector:0.8.7-pg15-trixie
+        env:
+          POSTGRES_USER: rulebook
+          POSTGRES_PASSWORD: rulebook
+          POSTGRES_DB: rulebook
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 3s --health-timeout 3s --health-retries 15
+      ollama:
+        image: ollama/ollama
+        ports: ["11434:11434"]
+    env:
+      PYTHONPATH: src
+      DATABASE_URL: postgresql://rulebook:rulebook@localhost:5432/rulebook
+      LLM_MODEL: llama3.2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: pip install -r requirements.lock
+      - name: Load models and fixtures
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --retry 3 http://localhost:11434/api/pull -d '{"model":"llama3.2","stream":false}'
+          python -m regqa.cli migrate
+          python -m regqa.cli download-model
+          python -m regqa.cli demo
+          python -m regqa.cli refresh-jobs examples/placements.json
+      - run: python -m regqa.cli evaluate-matches > placement-run.json
+      - run: python scripts/benchmark_placements.py --jobs 10000 --queries 30 > placement-scale.json
+      - run: python -m regqa.cli evaluate-agent --output agent-run.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: student-agent-evaluations
+          path: |
+            agent-run.json
+            placement-run.json
+            placement-scale.json

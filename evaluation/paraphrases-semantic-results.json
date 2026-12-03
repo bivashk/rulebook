@@ -1,0 +1,329 @@
+{
+  "suite": "Paraphrase development smoke set v1",
+  "limitations": "Eight authored paraphrases of synthetic policies, inspected during development. This is a development smoke set, not held-out data or real student accuracy. It deliberately retains failed and abstained cases. Thresholds are heuristics and require validation on an independent real question set.",
+  "retrieval": "semantic",
+  "embedding_model": {
+    "name": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "min_similarity": 0.5,
+    "min_margin": 0.05
+  },
+  "indexes": {
+    "demo": {
+      "rules": {
+        "total": 13,
+        "indexed": 13
+      },
+      "passages": {
+        "total": 13,
+        "indexed": 13
+      },
+      "complete": true,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    }
+  },
+  "method": "Same semantic ranking and quotes in both modes. Baseline disables date/cohort filtering, review checks and amendment resolution. Latency measures local lookup, including pool checkout, excluding HTTP.",
+  "metrics": {
+    "scoped": {
+      "cases": 8,
+      "correct_status_and_rule": 3,
+      "accuracy": 0.375,
+      "answers": 3,
+      "citation_supported_answers": 3,
+      "temporal_violations": 0,
+      "cohort_or_program_violations": 0,
+      "correct_abstentions": 0,
+      "expected_abstentions": 0,
+      "latency_p50_ms": 15.11,
+      "latency_p95_ms": 126.53
+    },
+    "baseline": {
+      "cases": 8,
+      "correct_status_and_rule": 1,
+      "accuracy": 0.125,
+      "answers": 3,
+      "citation_supported_answers": 3,
+      "temporal_violations": 0,
+      "cohort_or_program_violations": 0,
+      "correct_abstentions": 0,
+      "expected_abstentions": 0,
+      "latency_p50_ms": 12.46,
+      "latency_p95_ms": 46.92
+    }
+  },
+  "results": {
+    "scoped": [
+      {
+        "case_id": "missed-lectures",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2023",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 15.96,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "semantic"
+        ]
+      },
+      {
+        "case_id": "skipping-finals",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": false,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 15.59,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "class-presence",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2023",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 20.94,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "semantic"
+        ]
+      },
+      {
+        "case_id": "proportion-lessons",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": false,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 126.53,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "doctors-note",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-medical-2020",
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": false,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 14.63,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "cumulative-score",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-grading-2024",
+        "status": "answered",
+        "selected_rule": "demo-grading-2024",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 12.05,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "semantic"
+        ]
+      },
+      {
+        "case_id": "enrollment-grace",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-registration-2020",
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": false,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 11.71,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "vacation-retakes",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-resit-2023",
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": false,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 11.89,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      }
+    ],
+    "baseline": [
+      {
+        "case_id": "missed-lectures",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 16.26,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "semantic"
+        ]
+      },
+      {
+        "case_id": "skipping-finals",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": false,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 13.68,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "class-presence",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "answered",
+        "selected_rule": "demo-attendance-2020",
+        "correct": false,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 12.96,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "semantic"
+        ]
+      },
+      {
+        "case_id": "proportion-lessons",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-attendance-2023",
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": false,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 46.92,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "doctors-note",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-medical-2020",
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": false,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 10.89,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "cumulative-score",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-grading-2024",
+        "status": "answered",
+        "selected_rule": "demo-grading-2024",
+        "correct": true,
+        "citation_supported": true,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 11.96,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": [
+          "semantic"
+        ]
+      },
+      {
+        "case_id": "enrollment-grace",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-registration-2020",
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": false,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 10.76,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      },
+      {
+        "case_id": "vacation-retakes",
+        "category": "paraphrase",
+        "expected_status": "answered",
+        "expected_rule": "demo-resit-2023",
+        "status": "insufficient_evidence",
+        "selected_rule": null,
+        "correct": false,
+        "citation_supported": false,
+        "temporal_violation": false,
+        "scope_violation": false,
+        "duration_ms": 11.95,
+        "retrieval_used": "semantic",
+        "retrieval_fallback": null,
+        "selected_channels": []
+      }
+    ]
+  }
+}

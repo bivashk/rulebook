@@ -1,0 +1,4 @@
+{"name":"Synthetic placement profiles","cases":[
+{"id":"search","profile":{"catalog":"demo","program":"BTECH","as_of":"2026-11-22","interests":"semantic retrieval and ranking","skills":["python","sql"]},"first":"search"},
+{"id":"frontend","profile":{"catalog":"demo","program":"BTECH","as_of":"2026-11-22","interests":"accessible interactive web design","skills":["css","javascript"]},"first":"frontend"},
+{"id":"after-deadline","profile":{"catalog":"demo","program":"BTECH","as_of":"2028-01-01","interests":"semantic search","skills":["python"]},"first":null}]}

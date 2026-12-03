@@ -1,0 +1,640 @@
+{
+  "name": "Rulebook synthetic applicability scenarios v1",
+  "limitations": "50 authored scenarios over 13 synthetic clauses. These check implementation behavior and include repeated questions under different contexts. They are not 50 independent real student questions, not a held-out semantic retrieval benchmark, and not evidence of real-world accuracy. Real document applicability and student validation remain outstanding.",
+  "cases": [
+    {
+      "id": "attendance-historical",
+      "category": "historical",
+      "input": {
+        "question": "What is the attendance requirement?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2021-12-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2020"
+    },
+    {
+      "id": "attendance-older-batch",
+      "category": "cohort",
+      "input": {
+        "question": "What is the attendance requirement?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2020"
+    },
+    {
+      "id": "attendance-new-batch",
+      "category": "cohort",
+      "input": {
+        "question": "What is the attendance requirement?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2023"
+    },
+    {
+      "id": "attendance-other-program",
+      "category": "program",
+      "input": {
+        "question": "What is the attendance requirement?",
+        "corpus": "demo",
+        "program": "BARCH",
+        "admission_year": 2022,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2020"
+    },
+    {
+      "id": "attendance-postgraduate",
+      "category": "program",
+      "input": {
+        "question": "What is the attendance requirement?",
+        "corpus": "demo",
+        "program": "MTECH",
+        "admission_year": 2022,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2020"
+    },
+    {
+      "id": "attendance-transitive",
+      "category": "amendment-chain",
+      "input": {
+        "question": "What is the attendance requirement?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2026-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2025"
+    },
+    {
+      "id": "attendance-before-amendment",
+      "category": "boundary",
+      "input": {
+        "question": "What is the attendance requirement?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2023-06-30"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2020"
+    },
+    {
+      "id": "attendance-first-day",
+      "category": "boundary",
+      "input": {
+        "question": "What is the attendance requirement?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2023-07-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2023"
+    },
+    {
+      "id": "attendance-before-second",
+      "category": "boundary",
+      "input": {
+        "question": "What is the attendance requirement?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2025-06-30"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2023"
+    },
+    {
+      "id": "attendance-second-first-day",
+      "category": "boundary",
+      "input": {
+        "question": "What is the attendance requirement?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2025-07-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2025"
+    },
+    {
+      "id": "attendance-before-coverage",
+      "category": "missing-history",
+      "input": {
+        "question": "What is the attendance requirement?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2019,
+        "as_of": "2020-06-30"
+      },
+      "expected_status": "insufficient_evidence"
+    },
+    {
+      "id": "attendance-batch-boundary",
+      "category": "cohort",
+      "input": {
+        "question": "What is the attendance requirement?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2021,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2020"
+    },
+    {
+      "id": "attendance-later-batch",
+      "category": "cohort",
+      "input": {
+        "question": "What is the attendance requirement?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2023,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2023"
+    },
+    {
+      "id": "attendance-earlier-date",
+      "category": "historical",
+      "input": {
+        "question": "What is the attendance requirement?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2022-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2020"
+    },
+    {
+      "id": "grading-old",
+      "category": "grading",
+      "input": {
+        "question": "What is the passing grade point average?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2023-01-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-grading-2020"
+    },
+    {
+      "id": "grading-new",
+      "category": "grading",
+      "input": {
+        "question": "What is the passing grade point average?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2025-01-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-grading-2024"
+    },
+    {
+      "id": "grading-before-boundary",
+      "category": "grading",
+      "input": {
+        "question": "What is the graduation grade requirement?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2024-06-30"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-grading-2020"
+    },
+    {
+      "id": "grading-boundary",
+      "category": "grading",
+      "input": {
+        "question": "What is the graduation grade requirement?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2024-07-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-grading-2024"
+    },
+    {
+      "id": "grading-acronym",
+      "category": "grading",
+      "input": {
+        "question": "What is the passing CGPA?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2025-01-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-grading-2024"
+    },
+    {
+      "id": "grading-other-program",
+      "category": "grading",
+      "input": {
+        "question": "What grade point average is needed for graduation?",
+        "corpus": "demo",
+        "program": "MTECH",
+        "admission_year": 2021,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-grading-2024"
+    },
+    {
+      "id": "resit-old",
+      "category": "examinations",
+      "input": {
+        "question": "How many supplementary examination courses can I register for?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2022-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-resit-2020"
+    },
+    {
+      "id": "resit-new",
+      "category": "examinations",
+      "input": {
+        "question": "How many supplementary examination courses can I register for?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-resit-2023"
+    },
+    {
+      "id": "resit-before-boundary",
+      "category": "examinations",
+      "input": {
+        "question": "What is the supplementary course limit?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2023-06-30"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-resit-2020"
+    },
+    {
+      "id": "resit-boundary",
+      "category": "examinations",
+      "input": {
+        "question": "What is the supplementary course limit?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2023-07-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-resit-2023"
+    },
+    {
+      "id": "resit-summer",
+      "category": "examinations",
+      "input": {
+        "question": "How many summer supplementary courses are allowed?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-resit-2023"
+    },
+    {
+      "id": "resit-short-question",
+      "category": "examinations",
+      "input": {
+        "question": "Supplementary examination registration",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2021-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-resit-2020"
+    },
+    {
+      "id": "registration-before-amendments",
+      "category": "unaffected-clause",
+      "input": {
+        "question": "What is the late semester registration deadline?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2021-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-registration-2020"
+    },
+    {
+      "id": "registration-after-attendance-amendment",
+      "category": "unaffected-clause",
+      "input": {
+        "question": "What is the late semester registration deadline?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-registration-2020"
+    },
+    {
+      "id": "registration-after-second-amendment",
+      "category": "unaffected-clause",
+      "input": {
+        "question": "What is the late semester registration deadline?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2026-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-registration-2020"
+    },
+    {
+      "id": "registration-paraphrase",
+      "category": "unaffected-clause",
+      "input": {
+        "question": "How many days for late registration approval?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-registration-2020"
+    },
+    {
+      "id": "medical-certificate",
+      "category": "medical",
+      "input": {
+        "question": "Does a medical certificate automatically grant attendance concession?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-medical-2020"
+    },
+    {
+      "id": "medical-deadline",
+      "category": "medical",
+      "input": {
+        "question": "What is the medical leave application deadline?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-medical-2020"
+    },
+    {
+      "id": "medical-historical",
+      "category": "medical",
+      "input": {
+        "question": "When must I submit a medical leave application?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2021-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-medical-2020"
+    },
+    {
+      "id": "observed-after",
+      "category": "uncertain-date",
+      "input": {
+        "question": "What is the internship allowance?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2025-01-01"
+      },
+      "expected_status": "needs_review"
+    },
+    {
+      "id": "observed-before",
+      "category": "uncertain-date",
+      "input": {
+        "question": "What is the internship allowance?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2023-01-01"
+      },
+      "expected_status": "needs_review"
+    },
+    {
+      "id": "observed-boundary",
+      "category": "uncertain-date",
+      "input": {
+        "question": "What is the internship allowance?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-09-01"
+      },
+      "expected_status": "needs_review"
+    },
+    {
+      "id": "observed-paraphrase",
+      "category": "uncertain-date",
+      "input": {
+        "question": "How much is the weekly internship stipend?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2025-01-01"
+      },
+      "expected_status": "needs_review"
+    },
+    {
+      "id": "fee-conflict",
+      "category": "conflict",
+      "input": {
+        "question": "What is the late fee?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "conflict"
+    },
+    {
+      "id": "fee-conflict-boundary",
+      "category": "conflict",
+      "input": {
+        "question": "What is the late fee?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2023-07-01"
+      },
+      "expected_status": "conflict"
+    },
+    {
+      "id": "fee-before-conflict",
+      "category": "conflict",
+      "input": {
+        "question": "What is the late fee?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2022-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-fee-general"
+    },
+    {
+      "id": "fee-other-program",
+      "category": "conflict",
+      "input": {
+        "question": "What is the late fee?",
+        "corpus": "demo",
+        "program": "MTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-fee-general"
+    },
+    {
+      "id": "unreviewed-library",
+      "category": "unreviewed",
+      "input": {
+        "question": "How many books can I borrow from the library?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "needs_review"
+    },
+    {
+      "id": "unreviewed-library-boundary",
+      "category": "unreviewed",
+      "input": {
+        "question": "What is the library borrowing limit?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2023-07-01"
+      },
+      "expected_status": "needs_review"
+    },
+    {
+      "id": "unreviewed-library-paraphrase",
+      "category": "unreviewed",
+      "input": {
+        "question": "Library loan books",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2025-10-01"
+      },
+      "expected_status": "needs_review"
+    },
+    {
+      "id": "missing-laundry",
+      "category": "outside-coverage",
+      "input": {
+        "question": "What is the hostel laundry refund?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "insufficient_evidence"
+    },
+    {
+      "id": "missing-scholarship",
+      "category": "outside-coverage",
+      "input": {
+        "question": "How can I obtain a research scholarship?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "insufficient_evidence"
+    },
+    {
+      "id": "missing-mess",
+      "category": "outside-coverage",
+      "input": {
+        "question": "What is the mess menu?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "insufficient_evidence"
+    },
+    {
+      "id": "missing-bus",
+      "category": "outside-coverage",
+      "input": {
+        "question": "When does the campus bus depart?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "insufficient_evidence"
+    },
+    {
+      "id": "missing-health",
+      "category": "outside-coverage",
+      "input": {
+        "question": "Where is the emergency ambulance contact?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "insufficient_evidence"
+    },
+    {
+      "id": "missing-network",
+      "category": "outside-coverage",
+      "input": {
+        "question": "How do I reset the wifi password?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2020,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "insufficient_evidence"
+    }
+  ]
+}

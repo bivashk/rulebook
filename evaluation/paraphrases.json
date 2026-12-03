@@ -1,0 +1,110 @@
+{
+  "name": "Paraphrase development smoke set v1",
+  "limitations": "Eight authored paraphrases of synthetic policies, inspected during development. This is a development smoke set, not held-out data or real student accuracy. It deliberately retains failed and abstained cases. Thresholds are heuristics and require validation on an independent real question set.",
+  "cases": [
+    {
+      "id": "missed-lectures",
+      "category": "paraphrase",
+      "input": {
+        "question": "How many lectures am I permitted to miss?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2023"
+    },
+    {
+      "id": "skipping-finals",
+      "category": "paraphrase",
+      "input": {
+        "question": "Can skipping lectures prevent me from sitting finals?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2023"
+    },
+    {
+      "id": "class-presence",
+      "category": "paraphrase",
+      "input": {
+        "question": "Do I have to be present in class to take my finals?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2023"
+    },
+    {
+      "id": "proportion-lessons",
+      "category": "paraphrase",
+      "input": {
+        "question": "What proportion of lessons must I be present for?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-attendance-2023"
+    },
+    {
+      "id": "doctors-note",
+      "category": "paraphrase",
+      "input": {
+        "question": "Can a doctors note excuse missed classes?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-medical-2020"
+    },
+    {
+      "id": "cumulative-score",
+      "category": "paraphrase",
+      "input": {
+        "question": "What is the lowest cumulative score needed to finish my degree?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-grading-2024"
+    },
+    {
+      "id": "enrollment-grace",
+      "category": "paraphrase",
+      "input": {
+        "question": "Is there a grace period for enrolling after the semester starts?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-registration-2020"
+    },
+    {
+      "id": "vacation-retakes",
+      "category": "paraphrase",
+      "input": {
+        "question": "How many subjects can I retake during the vacation?",
+        "corpus": "demo",
+        "program": "BTECH",
+        "admission_year": 2022,
+        "as_of": "2024-10-01"
+      },
+      "expected_status": "answered",
+      "expected_rule": "demo-resit-2023"
+    }
+  ]
+}

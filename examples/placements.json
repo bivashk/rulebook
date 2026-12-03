@@ -1,0 +1,4 @@
+{"catalog":"demo","jobs":[
+{"id":"search","title":"Search engineering intern","description":"Build semantic retrieval and ranking for student opportunity search. Measure relevance against labeled queries.","skills":["python","sql","embeddings"],"programs":["BTECH","DUAL"],"opens":"2024-01-01","closes":"2027-06-30"},
+{"id":"frontend","title":"Frontend engineering intern","description":"Build accessible web interfaces and test interactive student dashboards.","skills":["javascript","css","accessibility"],"programs":["ALL"],"opens":"2024-01-01","closes":"2027-06-30"},
+{"id":"research","title":"Research engineering intern","description":"Evaluate retrieval models and design experiments for graduate researchers.","skills":["python","embeddings"],"programs":["PHD"],"opens":"2024-01-01","closes":"2027-06-30"}]}
